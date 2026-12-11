@@ -33,7 +33,7 @@
     Progress tracking and status indicators are a community interpretation, not official statements.
   </div>
   <div class="sub-disclaimer warning-box">
-    Last update: 25th November 2026
+    Last update: 11th December 2026
   </div>
   <hr>
   <h2>KSA ecosystem features</h2>
@@ -483,7 +483,7 @@
         <td>Heat shields</td>
         <td class="maybe"></td>
         <td class="no"></td>
-        <td>Heat shields of 2 m, 2.5 m and 3 m and matching heat shield fairings ship in a new Thermal part category, each with a decoupler, and cargo bays can carry the 2.5 m shield. They add mass only, because there is no reentry heating or ablation model yet.</td>
+        <td>Heat shields of 2 m, 2.5 m and 3 m and matching heat shield fairings ship in a new Thermal part category, each with a decoupler, and cargo bays can carry the 2.5 m shield. They add mass only, because there is no reentry heating or ablation model yet. Kittens and life support supplies pass through them, like through cargo bays.</td>
       </tr>
       <tr>
         <td>Launch escape system</td>
@@ -625,9 +625,9 @@
       </tr>
       <tr>
         <td>Antennas</td>
+        <td class="maybe"></td>
         <td class="no"></td>
-        <td class="no"></td>
-        <td>No info yet.</td>
+        <td>Built-in antennas in the probe cores (100 km to 100,000 km range power), the Mk1 Command Pod and the Mk1 Lander, moddable as a part module. No separate antenna parts yet.</td>
       </tr>
       <tr>
         <td>Docking Ports</td>
@@ -882,7 +882,7 @@
         <td>Resource transfer</td>
         <td class="ok"></td>
         <td class="no"></td>
-        <td>In-flight tank-to-tank fuel pump transfer: mark tanks In or Out from the part window and matching propellant moves between them at a fixed rate, drawing electrical power while it flows. An empty receiving tank adopts the donor's propellant mix.</td>
+        <td>In-flight transfer from a Transfer section in the Resources window: propellant moves between tanks and charge between batteries, with the From parts highlighted yellow and the To parts purple. Mixed tanks give up propellants at their mix ratio, and transfers keep going after the part windows close.</td>
       </tr>
       <tr>
         <td>Resource harvesting (Space, surfaces)</td>
@@ -952,15 +952,15 @@
     <tbody>
       <tr>
         <td>Line-of-sight communications</td>
+        <td class="ok"></td>
         <td class="no"></td>
-        <td class="no"></td>
-        <td>No info yet.</td>
+        <td>Functional. Celestial bodies block links between vehicles and ground stations (Line of Sight rule, on by default). Ground stations stand at Earth's six launch pads. With the Require Signal rule on (default for a new game), an uncrewed probe without a link keeps attitude control only; burns planned with signal still fly.</td>
       </tr>
       <tr>
         <td>Signal strength (Tx and Rx)</td>
+        <td class="maybe"></td>
         <td class="no"></td>
-        <td class="no"></td>
-        <td>No info yet.</td>
+        <td>Partial. Each antenna and ground station has a range power, and a link holds when the distance is within the geometric mean of both range powers. There is no signal strength or quality value.</td>
       </tr>
       <tr>
         <td>Data rate and transmission scheduling</td>
@@ -1006,9 +1006,9 @@
       </tr>
       <tr>
         <td>Data-links between vessels (Comms network)</td>
-        <td class="no"></td>
+        <td class="ok"></td>
         <td class="maybe"></td>
-        <td>Some modders working on something related
+        <td>Functional comms network. Vehicles with antennas relay the signal of other vehicles to a ground station and draw power only while they relay. Map overlays show links, paths and ranges, and vehicle info shows CONTROL and SIGNAL rows. Some modders working on something related
           <a href="https://forums.ahwoo.com/threads/rf-spectrum-mod.570/" target="_blank">
             (General Meatsauce) RF Spectrum Mod
           </a>
@@ -1182,7 +1182,7 @@
         <td>Life support (Kerbalism like)</td>
         <td class="ok"></td>
         <td class="no"></td>
-        <td>Kittens need air, water, food and CO2 removal. Oxygen and water come from Air and Water tanks, meals and CO2 scrubber canisters are kept in habitat storage and add mass. A kitten whose needs are not met gets impaired, then incapacitated, then dies, and the saved condition limits EVA, seat moves and vehicle control. A "Life support low" alert drops time warp, and the Kitten Roster shows condition and cause of death. A Life Support window (Shift+F6) shows supply bars per zone and transfers supplies, and a Crew Clock (Ctrl+F6) shows the next life support or radiation event for each vessel. A mission plan saved with the vehicle (destination, flyby, orbit or landing, return or one-way trip, stay) estimates the trip legs and the supplies each zone needs, and the launch checks those supplies and can stock them. Habitats in breathable air use the outside air, and an EVA suit carries 8 hours of oxygen, 1 L of water and one meal. Life support can be switched off in the startup configuration and Universe > Rules.</td>
+        <td>Kittens need air, water, food and CO2 removal. Oxygen and water come from dedicated air and water tanks (AT-M1, AT-M2, WT-M1, WT-M2), meals and CO2 scrubber canisters are kept in habitat storage and add mass. A kitten whose needs are not met gets impaired, then incapacitated, then dies, and the saved condition limits EVA, seat moves and vehicle control. A "Life support low" alert drops time warp, and the Kitten Roster shows condition and cause of death. A Life Support window (Shift+F6) shows supply bars per zone and transfers supplies, and a Crew Clock (Ctrl+F6) shows the next life support or radiation event for each vessel. A mission plan saved with the vehicle (destination, flyby, orbit or landing, return or one-way trip, stay) estimates the trip legs and the supplies each zone needs, and the launch checks those supplies and can stock them. Habitats in breathable air use the outside air, and an EVA suit carries 8 hours of oxygen, 1 L of water and one meal. Life support can be switched off in the startup configuration and Universe > Rules.</td>
       </tr>
       <tr>
         <td>Fuels boil-off</td>
@@ -1266,7 +1266,7 @@
         <td>Mission design (KSPTOT like)</td>
         <td class="maybe"></td>
         <td class="no"></td>
-        <td>Partial. A mission plan in the Life Support window picks a destination body, a flyby, orbit or landing, a return or one-way trip and a stay, and estimates Hohmann transfer legs and the wait for a return window to size the supplies. The transfer planner opens on the mission destination, and the plan switches to the real arrival, departure and return times once they happen. No trajectory optimizer like KSPTOT yet.</td>
+        <td>Partial. The Mission Planner (Shift+F7) holds a trip as steps (launch, transfer, capture, land, stay, flyby) with delta-V per step, including gravity and drag losses for launches and landings, stage bars against that need, a route map, a timeline and a life support summary. In flight it plans and creates the burns and re-aims later burns after each planner burn. The Transfer Planner can put its departure delta-V on a transfer step. No trajectory optimizer like KSPTOT yet.</td>
       </tr>
       <tr>
         <td>Remote control</td>
@@ -1366,7 +1366,7 @@
         <td>Planet shine and reflections</td>
         <td class="maybe"></td>
         <td class="no"></td>
-        <td>Functional</td>
+        <td>Planet shine is functional. Experimental cubemap reflections on vehicles exist behind a graphics setting, off by default.</td>
       </tr>
       <tr>
         <td>Thin-film interference</td>
@@ -1686,9 +1686,9 @@
       </tr>
       <tr>
         <td>Celestials visited tracking</td>
-        <td class="no"></td>
+        <td class="ok"></td>
         <td class="maybe"></td>
-        <td>Some modders working on this.
+        <td>Functional. Alerts for firsts ("First landing at Tycho, Luna"), arrival, departure and return home, a Firsts column in the Kitten Roster, a Destinations window and a Destinations section in vehicle info, and optional surface markers with Show on map. Some modders working on this.
           <a href="https://forums.ahwoo.com/threads/celestial-charter-a-completionists-dream.500/#post-2503"
             target="_blank">
             (MrJeranimo) Celestial Charter
