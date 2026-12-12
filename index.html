@@ -104,7 +104,7 @@
         <td>Rocket construction</td>
         <td class="maybe"></td>
         <td class="no"></td>
-        <td>Basic debug rocket editor with snap-fit part placement, stage assignment, save/load and launch.</td>
+        <td>Snap-fit part placement with radial and mirror symmetry, stage assignment, fuel lines with a fuel flow view, re-rooting, part variants and sub-parts, per-tank, per-nozzle and per-segment settings, a thrust curve preview for solid motors, undo history, save/load and launch. An Engineering window shows the part count, the mass split into dry, wet and life support, and the vehicle's width, height and length.</td>
       </tr>
       <tr>
         <td>Attitude control and RCS</td>
@@ -681,7 +681,7 @@
         <td>Rocket statistics (Δv, TWR, etc...)</td>
         <td class="ok"></td>
         <td class="no"></td>
-        <td>Basic statistics and gauges present; the stock staging window shows live dV, TWR and per-engine fuel bars for the active sequence in flight. The readouts count only engines that can actually produce thrust, and TWR accounts for atmospheric pressure.</td>
+        <td>Basic statistics and gauges present; the stock staging window shows live dV, TWR and per-engine fuel bars for the active sequence in flight. The readouts count only engines that can actually produce thrust, and TWR accounts for atmospheric pressure. In the editor, the Engineering window shows part count, mass (dry, wet and life support) and size, and the Mission Planner's stage bars set each stage's delta-V against the plan, split into air and vacuum, with shortfalls in red and the TWR at each body's surface.</td>
       </tr>
       <tr>
         <td>Procedural parts</td>
@@ -747,7 +747,7 @@
         <td>Rocket statistics</td>
         <td class="ok"></td>
         <td class="no"></td>
-        <td>Basic statistics present; the stock staging window shows live dV, TWR and per-engine fuel bars for the active sequence in flight. The readouts count only engines that can actually produce thrust, and TWR accounts for atmospheric pressure.</td>
+        <td>Basic statistics present; the stock staging window shows live dV, TWR and per-engine fuel bars for the active sequence in flight. The readouts count only engines that can actually produce thrust, and TWR accounts for atmospheric pressure. In the editor, the Engineering window shows part count, mass (dry, wet and life support) and size, and the Mission Planner's stage bars set each stage's delta-V against the plan, split into air and vacuum, with shortfalls in red and the TWR at each body's surface.</td>
       </tr>
       <tr>
         <td>Orbital parameters readouts</td>
@@ -805,7 +805,7 @@
         <td>Flight computers and scripting (KOS like)</td>
         <td class="maybe"></td>
         <td class="yes"></td>
-        <td>A prototype of a programmable flight computer (kFS) is in the game but off by default. It is turned on with the KFS_PROTOTYPE=1 environment variable, the kfs console command or the kFS debug window, and its interfaces are not stable yet. Modders working on this.
+        <td>A prototype of a programmable flight computer (kFS) is in the game but off by default. It is turned on with the KFS_PROTOTYPE=1 environment variable, the kfs console command or the kFS debug window, and its interfaces are not stable yet. Programs are written in C or in kASM assembly, run at 10 Hz unless they set their own tick rate, can include headers and kASM files from other projects, and come with a debugger, profiler and disassembler. Modders working on this.
           <a href="https://forums.ahwoo.com/threads/ksasm-v0-1-0.636/" target="_blank">
             (tom_is_unlucky) KSASM v0.1.0
           </a>
@@ -1400,7 +1400,7 @@
       </tr>
       <tr>
         <td>Camera effects (shaking, etc...)</td>
-        <td class="maybe"></td>
+        <td class="no"></td>
         <td class="no"></td>
         <td>No info yet.</td>
       </tr>
@@ -1571,7 +1571,7 @@
         <td>Part catalog (search, tags, categories, etc...)</td>
         <td class="maybe"></td>
         <td class="no"></td>
-        <td>Some work in progres the by KSA team</td>
+        <td>Partial. The editor's part list has an All view and a category per editor tag (categories with no possible root part are greyed out on an empty vehicle), a diameter filter, and the part's diameter in its tooltip. No text search yet.</td>
       </tr>
       <tr>
         <td>Action groups</td>
