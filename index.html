@@ -33,7 +33,7 @@
     Progress tracking and status indicators are a community interpretation, not official statements.
   </div>
   <div class="sub-disclaimer warning-box">
-    Last update: 12th December 2026
+    Last update: 24th December 2026
   </div>
   <hr>
   <h2>KSA ecosystem features</h2>
@@ -954,13 +954,13 @@
         <td>Line-of-sight communications</td>
         <td class="ok"></td>
         <td class="no"></td>
-        <td>Functional. Celestial bodies block links between vehicles and ground stations (Line of Sight rule, on by default). Ground stations stand at Earth's six launch pads. With the Require Signal rule on (default for a new game), an uncrewed probe without a link keeps attitude control only; burns planned with signal still fly.</td>
+        <td>Functional. Celestial bodies block links between vehicles and ground stations (Line of Sight rule, on by default). Ground stations stand at Earth's six launch pads. A vehicle has to be at least 5 degrees above the horizon of a ground station to link to it. With the Require Signal rule on (default for a new game), a vehicle without able crew takes no commands while it has no signal. It still flies the burns it has on board if Auto was already on.</td>
       </tr>
       <tr>
         <td>Signal strength (Tx and Rx)</td>
-        <td class="maybe"></td>
+        <td class="ok"></td>
         <td class="no"></td>
-        <td>Partial. Each antenna and ground station has a range power, and a link holds when the distance is within the geometric mean of both range powers. There is no signal strength or quality value.</td>
+        <td>Functional. Each link has a strength from 100% at close range down to 0% at the edge of its range, and the strengths of all links on the path are multiplied. The signal readouts show it, map links are coloured by it, and antennas can be set to route by the strongest path. An optional Antenna Power &amp; Gain rule, off by default, works out ranges from transmit power and antenna gain on the S, X and Ka bands.</td>
       </tr>
       <tr>
         <td>Data rate and transmission scheduling</td>
@@ -970,9 +970,9 @@
       </tr>
       <tr>
         <td>Signal delay</td>
+        <td class="ok"></td>
         <td class="no"></td>
-        <td class="no"></td>
-        <td>No info yet.</td>
+        <td>Functional as an optional rule, off by default. With Signal Delay on, commands and burn changes for a vehicle without able crew arrive after the light travel time along its signal path. The comms readout shows the delay and how many commands are on the way.</td>
       </tr>
       <tr>
         <td>Upgradeable ground stations</td>
@@ -1008,7 +1008,7 @@
         <td>Data-links between vessels (Comms network)</td>
         <td class="ok"></td>
         <td class="maybe"></td>
-        <td>Functional comms network. Vehicles with antennas relay the signal of other vehicles to a ground station and draw power only while they relay. Map overlays show links, paths and ranges, and vehicle info shows CONTROL and SIGNAL rows. Some modders working on something related
+        <td>Functional comms network. Vehicles with antennas relay the signal of other vehicles to a ground station and draw power only while they relay. A vehicle with able crew can also control probes that have no link to a ground station, by default within 60,000 km along the network. Map overlays show links, paths and ranges, and vehicle info shows CONTROL and SIGNAL rows. Some modders working on something related
           <a href="https://forums.ahwoo.com/threads/rf-spectrum-mod.570/" target="_blank">
             (General Meatsauce) RF Spectrum Mod
           </a>
@@ -1595,7 +1595,7 @@
         <td>Difficulty settings</td>
         <td class="maybe"></td>
         <td class="no"></td>
-        <td>Partial. The new game window sets the game rules, which are saved with each game and can be changed during play from Universe &gt; Rules: Radiation, Life Support and Require Signal on or off, plus comms rules (Comms Range and Ground Station Range scaled 0.5x to 10x, Line of Sight, Relay Power, and what control signal loss leaves: Full, Attitude only, or Uploaded burns only). No general difficulty presets.</td>
+        <td>Partial. The new game window sets the game rules, which are saved with each game and can be changed during play from Universe &gt; Rules: Radiation, Life Support and Require Signal on or off, plus comms rules (Comms Range and Ground Station Range scaled 0.5x to 10x, Line of Sight, Relay Power, Signal Strength, Signal Delay, Antenna Power &amp; Gain, SAS Holds Without Signal and Control Point Reach). No general difficulty presets.</td>
       </tr>
       <tr>
         <td>Revert flight</td>
@@ -1630,7 +1630,7 @@
         <td>Configurable UI (drag, hide, scale, etc...)</td>
         <td class="ok"></td>
         <td class="no"></td>
-        <td>HUD gauges can be repositioned and resized, and any arrangement saved as a named HUD layout. A management window assigns per-layout hotkeys and a default, and layouts can be switched in flight via hotkeys. Each gauge canvas can also carry context flags (Burn, Engines, EVA, Target, Vehicle, Sequence and more) so it only draws when they all apply to the controlled vehicle, editable in a Context Assignments window.</td>
+        <td>HUD gauges can be repositioned and resized, and any arrangement saved as a named HUD layout. A management window assigns per-layout hotkeys and a default, and layouts can be switched in flight via hotkeys. Each gauge canvas can also carry context flags (Burn, Engines, EVA, Target, Vehicle, Sequence and more) so it only draws when all of them, or any of them, apply to the controlled vehicle, editable in a Context Assignments window.</td>
       </tr>
       <tr>
         <td>Accessibility options</td>
